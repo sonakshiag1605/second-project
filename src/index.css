@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #f6f7fb;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f4f9;
+  --bg-hero-left: linear-gradient(135deg, #eef0ff 0%, #f6f7ff 48%, #e8fbf5 100%);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(79, 70, 229, 0.35);
+  --card-shadow: 0 12px 36px -12px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  --watermark-color: rgba(79, 70, 229, 0.065);
+  --accent-indigo: #4f46e5;
+  --accent-violet: #7c3aed;
+  --accent-teal: #0d9488;
+  --accent-amber: #d97706;
+}
+
+.dark {
+  --bg-page: #1a2235;
+  --bg-surface: rgba(36, 47, 72, 0.94);
+  --bg-surface-muted: rgba(49, 63, 94, 0.78);
+  --bg-hero-left: radial-gradient(circle at 18% 18%, rgba(129, 140, 248, 0.25), transparent 48%),
+    radial-gradient(circle at 82% 80%, rgba(20, 184, 166, 0.18), transparent 48%),
+    linear-gradient(145deg, #1d273d 0%, #24304b 55%, #1c3140 100%);
+  --text-primary: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --border-subtle: rgba(148, 163, 184, 0.24);
+  --border-strong: rgba(129, 140, 248, 0.55);
+  --card-shadow: 0 18px 40px -14px rgba(10, 15, 28, 0.42), 0 0 0 1px rgba(148, 163, 184, 0.14);
+  --watermark-color: rgba(199, 210, 254, 0.075);
+
+  /* Soften Tailwind dark surface tokens so inputs, buttons, and tinted cards match the lighter dark theme */
+  --color-slate-950: #161e30;
+  --color-slate-900: #2a3652;
+  --color-slate-800: #354363;
+  --color-indigo-950: #2b2c68;
+  --color-teal-950: #184240;
+  --color-amber-950: #4f2f14;
+  --color-rose-950: #521f2f;
+  --color-emerald-950: #154534;
+}
+
+html,
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.eh-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  border-radius: 20px;
+}
+
+.eh-gradient-btn {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease, filter 150ms ease;
+}
+
+.eh-gradient-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.55);
+  transform: translateY(-1px);
+}
+
+.eh-gradient-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.eh-gradient-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

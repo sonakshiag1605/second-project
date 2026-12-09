@@ -1,0 +1,6 @@
+{
+  "name": "Event Hive — GLA University Campus Event Management",
+  "description": "Campus Event Management System for GLA University: discover events, smart waitlists, QR check-in, sponsorship pipelines, Hive Budget Planner, and faculty approvals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
